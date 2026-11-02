@@ -1,0 +1,14 @@
+protocol_version: gewr-anova-null-v2
+execution_mode: smoke
+seed: 20260926
+source_ids: [5]
+response_repetitions: 1
+bootstrap_draws: 9
+alpha: 0.05
+covariance: known_simulation
+input: data/processed/anova-null-designs-v2/designs.rds
+input_sha256: 403177e8553c530c382a82b71f21eadbfabe5308e05d714142f04e0f004ff108
+release_receipt: validation/anova-null-v2/receipt-v5.json
+runtime:
+  workers: 2
+  progress_seconds: 30

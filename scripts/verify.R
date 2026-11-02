@@ -1,0 +1,18 @@
+source("scripts/bootstrap.R")
+args<-parse_args();assert(!is.null(args$run),"Required --run=PATH")
+verify_manifest(args$run)
+marker<-jsonlite::read_json(file.path(args$run,"COMPLETED"),simplifyVector=TRUE)
+assert(identical(marker$manifest_sha256,sha256(file.path(args$run,"manifest.csv"))),"Completion marker manifest mismatch")
+meta<-jsonlite::read_json(file.path(args$run,"run.json"),simplifyVector=TRUE)
+gate<-jsonlite::read_json(file.path(args$run,"validation.json"),simplifyVector=TRUE)
+assert(isTRUE(gate$complete) && gate$expected_tasks==gate$validated_tasks,"Task count incomplete")
+tasks<-list.files(file.path(args$run,"tasks"),"[.]rds$",full.names=TRUE)
+assert(length(tasks)==gate$expected_tasks,"Unexpected task shard count")
+for(path in tasks) {
+  v<-read_shard(path,meta$signature)
+  n<-if(!is.null(v$task)) v$task$n else length(v$cv$outer_folds)
+  assert(validate_cv_result(v,n),"Task output dimensions invalid")
+}
+cat("Checksums, task counts and prediction dimensions verified.\n")
+cat("Scientific gate:",gate$scientific_gate,"; failed predictions:",gate$numerical_failures,"\n")
+if(gate$scientific_gate!="PASS") quit(status=2)

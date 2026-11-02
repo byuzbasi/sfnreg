@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this software when using GEWR."
+type: software
+title: "gewr: Geographically and Elastically Weighted Regression"
+version: 0.1.0.9001
+date-released: 2026-11-02
+license: GPL-3.0-only
+authors:
+  - family-names: Yüzbaşı
+    given-names: Bahadır
+  - family-names: Yüzbaşı
+    given-names: Zühal Küçükarslan
+repository-code: "https://github.com/byuzbasi/gewr"

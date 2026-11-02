@@ -1,0 +1,41 @@
+protocol_version: gewr-shape-smoke-v1
+execution_mode: smoke
+kind: simulation_shape_smoke
+seed: 20260926
+functional:
+  spline_df: 10
+  grid_size: 51
+  alignment_method: DP
+  alignment_penalty: 0
+  pair_chunk_size: 200
+validation:
+  outer_folds: 3
+  inner_folds: 2
+  grid_size: 8
+  grid_quantiles: [0.05, 0.95]
+  grid_expansions: 2
+  min_ess: 8
+  ess_per_parameter: 1.5
+  rank_tolerance: 1.0e-10
+  condition_warning: 30
+  buffer_km: 0
+simulation:
+  sample_sizes: [96]
+  replications: 1
+  scenarios: [geography, elastic, joint, neither]
+  errors: [independent, spatial]
+  monthly_points: 36
+  measurement_sd: 0.08
+  noise_sd: 1
+  spatial_error_range: 0.2
+  shape_range: [-0.5, 0.5]
+geometry:
+  shape: [-0.5, 0, 0.5]
+  log_amplitude: [-0.65, 0.65]
+  phase: [-0.8, 0.8]
+  grid_size: 101
+  replication: 1
+runtime:
+  workers: 1
+  progress_seconds: 30
+  stale_seconds: 180

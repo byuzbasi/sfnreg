@@ -1,0 +1,20 @@
+Package: gewr
+Type: Package
+Title: Geographically and Elastically Weighted Regression
+Version: 0.1.0.9001
+Authors@R: c(
+    person("Bahadır", "Yüzbaşı", role = c("aut", "cre"),
+           email = "b.yzb@hotmail.com"),
+    person("Zühal Küçükarslan", "Yüzbaşı", role = "aut"))
+Description: Reproducible research implementation of local scalar regression
+    on geographic and elastic trajectory spaces, with spatially blocked
+    validation, simulation, immutable data acquisition and resumable runs.
+License: GPL-3
+Encoding: UTF-8
+Depends: R (>= 4.3.0)
+Imports: Rcpp, fdasrvf (>= 2.5.0), data.table, digest, ggplot2, parallel,
+    httr2, jsonlite, sf, stats, utils
+Suggests: testthat (>= 3.0.0), geosphere, yaml, knitr, kableExtra, renv
+Config/testthat/edition: 3
+LinkingTo: Rcpp, RcppArmadillo
+SystemRequirements: C++17
