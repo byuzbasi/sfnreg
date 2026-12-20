@@ -18,9 +18,13 @@ output/
 manuscript/
 private/
 docs/
-pkgdown/
+pkgdown/*
+!pkgdown/extra.css
 dist/
-vignettes/
+vignettes/*
+!vignettes/articles/
+vignettes/articles/*
+!vignettes/articles/*.Rmd
 *.rds
 *.rda
 *.RData
@@ -42,3 +46,7 @@ vignettes/
 *.Rcheck/
 *.csv
 !inst/testdata/config/manifest.csv
+
+!pkgdown/favicon/
+pkgdown/favicon/*
+!pkgdown/favicon/site.webmanifest

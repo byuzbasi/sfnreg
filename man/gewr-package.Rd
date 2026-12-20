@@ -2,18 +2,20 @@
 \alias{gewr-package}
 \alias{gewr}
 \docType{package}
-\title{Geographically and Elastically Weighted Regression}
+\title{Spatial-Functional Neighborhoods for Local Regression}
 \description{
-Local scalar regression whose information borrowing depends on geographic
-location and elastic functional similarity. The Gaussian product kernel uses
-two bandwidths, with no additional mixing parameter.
+Use \code{\link{sfn_fit}} to predict a scalar response from nearby
+sites with similar curves. SFN-Auto selects a curve representation
+using inner prediction errors on user-supplied training blocks.
+SFN-L2 preserves calendar time and SFN-Elastic compares aligned
+amplitudes. Both use the same two-bandwidth Gaussian product kernel.
 }
 \details{
 The numerical core uses RcppArmadillo. Scalar square-root slope functions
 (SRSFs) describe trajectories, and numerical reparameterization uses
-\pkg{fdasrvf}. Bandwidth selection and predictive evaluation use nested
-spatial blocks. Infinite bandwidths include geographic-only, elastic-only
-and global regression as boundary models.
+\pkg{fdasrvf}. For prediction, supply separate training and target
+rows. The SFN interface does not create outer folds. Infinite bandwidths
+allow geographic-only, curve-only and global fits.
 
 The installed package exposes the numerical and validation functions.
 Acquisition, production execution and reporting scripts remain in the

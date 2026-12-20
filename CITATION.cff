@@ -1,9 +1,8 @@
 cff-version: 1.2.0
-message: "Please cite this software when using GEWR."
+message: "Please cite the gewr package when using SFN-Auto or its fixed alternatives."
 type: software
-title: "gewr: Geographically and Elastically Weighted Regression"
-version: 0.1.0.9001
-date-released: 2026-11-02
+title: "gewr: Spatial-Functional Neighborhoods for Local Regression"
+version: 0.2.0
 license: GPL-3.0-only
 authors:
   - family-names: Yüzbaşı

@@ -1,50 +1,89 @@
-# GEWR
+# SFN-Auto
 
-**Geographically and Elastically Weighted Regression** — R and RcppArmadillo source code.
+![Two shifted curves and a network of neighboring sites](man/figures/sfn-banner.svg)
 
-This private repository contains package sources, execution scripts, configuration
-files and test code. Manuscripts, study results, fitted objects, data files,
-generated websites, binary package archives and machine-specific records are
-kept outside the repository.
+**Should a late peak make two sites less similar?** The `gewr` package uses
+spatial blocks in the training data to decide. SFN-Auto compares two ways of
+defining a spatial–functional neighborhood, then uses the selected weights
+to predict a scalar response at each target site.
 
-## Source layout
+| Method | How it compares curves |
+|:--|:--|
+| **SFN-Auto** | Chooses the representation and bandwidths with the lowest eligible training-block prediction error. |
+| **SFN-L²** | Compares levels at matching times. A shift in peak date can increase the distance. |
+| **SFN-Elastic** | Compares square-root slope functions after alignment. Vertical offsets drop out and peaks can move in time. |
 
-| Path | Purpose |
-|---|---|
-| `R/` | Functional distances, local regression, validation and run functions |
-| `src/` | C++17 and RcppArmadillo numerical kernels |
-| `scripts/bootstrap.R` | Portable source loading and local compilation |
-| `scripts/run.R` | Existing simulation/application command-line runner |
-| `scripts/run_local.sh` | Single-thread numerical-library launcher |
-| `scripts/verify.R` | Verify a completed run supplied by the user |
-| `config/` | Existing configuration sources and frozen seeds |
-| `tests/` | Test definitions, without saved test results |
-| `man/` | Package function documentation sources |
+## Try the selector
 
-## Install from source
+Install from the root of the private clone with `R CMD INSTALL .` after
+making the dependencies in DESCRIPTION available. You need R 4.3 or later
+and a C++17 toolchain. The package name remains `gewr`.
 
-After cloning this private repository and providing the declared dependencies,
-run `R CMD INSTALL .` from its root. The package requires R 4.3 or later and a
-C++17 toolchain. No data acquisition or model run is triggered by installation.
+The following example uses two illustrative score tables. It runs without
+observations, downloads or model fitting.
 
-## Execution interface
+```r
+library(gewr)
+direct <- data.frame(hg = c(20, 20), he = c(1, Inf),
+                     MSE = c(0.6, 0.9), outer_supported = TRUE)
+aligned <- transform(direct, MSE = c(0.5, 0.9))
+decision <- sfn_select(direct, aligned)
+decision$choice
+```
 
-The existing runner accepts `--kind=simulation|application`,
-`--mode=smoke|production`, `--config=PATH` and `--run=NEW_OUTPUT_DIRECTORY`.
-Applications additionally require `--input=ANALYSIS_RDS`. Existing signatures,
-overwrite checks and resume behaviour remain in the code. Choose a configuration
-explicitly for the intended analysis; the included configurations are retained
-source files, not a claim that every configuration represents the same study.
+Here the aligned candidate has lower mean squared error (MSE).
+If both methods choose the same geographic bandwidth and an infinite
+curve bandwidth, the curves no longer affect the weights. The selector
+reports `"shared"` and identifies the record used in `decision$used`.
 
-The runner writes generated outputs only when a user executes it. Keep those
-outputs outside version control; the ignore rules exclude generated data,
-results, archives and computer-specific session records.
+## Predict at held-out sites
 
-The package also provides explicit cached tuning through `prepare_gewr_cache()`,
-`tune_bandwidth_cached()` and `predict_gewr_cached()`. Existing interfaces and
-defaults are unchanged. Consult the Rd help sources for arguments and units.
+For your own data, supply a numeric design matrix `X` with any intercept
+included. Keep the same site order in the response vector `y` and all
+distance matrices. Give each training row one spatial fold label in
+training order. Set the minimum effective sample size (ESS) for your
+design. The threshold of 30 below is an example.
 
-## Private access
+```r
+D <- list(geo = km, l2 = curve_distance, elastic = amplitude_distance)
+bank <- sfn_prepare(X, distances = D, method = "auto",
+                    train = train, targets = test,
+                    folds = training_blocks, min_ess = 30)
+fit <- sfn_fit(y, prepared = bank)
+summary(fit)
+predict(fit)
+sfn_diagnostics(fit)$targets
+```
 
-Repository: <https://github.com/byuzbasi/gewr>. Access requires permission.
-No GitHub Pages site or GitHub Actions execution is configured.
+Target outcomes may be missing. One decision applies to the entire target
+set, with a separate local regression at each site. Choose `method = "l2"`
+or `method = "elastic"` in `sfn_prepare()` to fix the representation.
+To start from raw trajectories, replace `distances = D` with
+`coords = lonlat, curves = trajectories`. See `?sfn_fit` for the input formats.
+
+## Inspect the decision
+
+- `summary(fit)` reports the selected representation, bandwidths and inner scores.
+- `plot(fit, which = "scores")` compares training-block MSE. Evaluate predictive performance separately on held-out responses.
+- `sfn_diagnostics(fit)` exposes eligible counts, support and local condition numbers. Local coefficients are descriptive.
+
+SFN-Auto scores both grids, reuses their common boundary and caches matrix
+factorizations in RcppArmadillo. Preparing the cache takes time and memory.
+Reuse it only in the same R session with identical inputs apart from the
+response. Fitted objects contain training observations.
+
+## Project guide
+
+Read the three source guides in `vignettes/articles/` for the input layout,
+selection examples and checks. Build the private site from the clone with
+`Rscript --vanilla scripts/preview.R` after installing `gewr`, `pkgdown`,
+`rmarkdown`, `rsvg` and Pandoc. Open `docs/index.html` locally. The build
+skips numerical examples and keeps the icons local.
+
+The original functions, C++ routines and execution scripts remain available.
+The historical runner in `scripts/run.R` retains its own model identifiers.
+Use `sfn_fit()` for SFN-Auto. Keep input data, fitted objects, study results
+and generated sites outside version control.
+
+For the software citation use `citation("gewr")`. See NEWS.md for version
+changes and CONTRIBUTING.md for issue reporting.

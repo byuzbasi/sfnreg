@@ -1,0 +1,60 @@
+template:
+  bootstrap: 5
+  bslib:
+    bg: "#f9faf7"
+    fg: "#183b49"
+    primary: "#006c66"
+    secondary: "#925025"
+    base_font: "system-ui"
+  includes:
+    in_header: '<meta name="robots" content="noindex,nofollow,noarchive">'
+development:
+  mode: unreleased
+news:
+  cran_dates: false
+home:
+  sidebar: false
+  title: "SFN-Auto · Spatial–functional neighborhoods"
+  description: "Choose how to compare curves using prediction errors within spatial training blocks."
+navbar:
+  structure:
+    left: [start, decisions, checks, reference, news, cite]
+    right: []
+  components:
+    start:
+      text: Get started
+      href: articles/getting-started.html
+    decisions:
+      text: Selection examples
+      href: articles/selection.html
+    checks:
+      text: Diagnostics
+      href: articles/diagnostics.html
+    news:
+      text: Versions
+      href: news/index.html
+    cite:
+      text: Citation
+      href: authors.html
+reference:
+  - title: SFN-Auto and fixed representations
+    desc: "Start with sfn_fit(). Use sfn_select() to read saved training scores."
+    contents:
+      - sfn_fit
+      - gewr-package
+  - title: Curves and locations
+    contents:
+      - prepare_curves
+      - distance_matrices
+  - title: Local estimation and validation
+    contents:
+      - local_fit
+      - nested_cv
+      - prepare_gewr_cache
+  - title: Historical diagnostics
+    contents:
+      - anova_diagnostics
+footer:
+  structure:
+    left: developed_by
+    right: built_with

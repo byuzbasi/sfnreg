@@ -1,6 +1,6 @@
 citEntry(entry = "Manual",
-  title = "gewr: Geographically and Elastically Weighted Regression",
+  title = "gewr: Spatial-Functional Neighborhoods for Local Regression",
   author = personList(person("Bahadır", "Yüzbaşı"),
                       person("Zühal Küçükarslan", "Yüzbaşı")),
-  year = "2026", note = "R package version 0.1.0.9001; private development version",
-  textVersion = "Yüzbaşı B, Yüzbaşı ZK (2026). gewr: Geographically and Elastically Weighted Regression. R package version 0.1.0.9001; private development version.")
+  year = "2026", note = "R package version 0.2.0; private development version",
+  textVersion = "Yüzbaşı B, Yüzbaşı ZK (2026). gewr: Spatial-Functional Neighborhoods for Local Regression. R package version 0.2.0; private development version.")
