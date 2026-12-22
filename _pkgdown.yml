@@ -1,3 +1,4 @@
+url: https://byuzbasi.github.io/sfnreg/
 template:
   bootstrap: 5
   bslib:
@@ -6,21 +7,22 @@ template:
     primary: "#006c66"
     secondary: "#925025"
     base_font: "system-ui"
-  includes:
-    in_header: '<meta name="robots" content="noindex,nofollow,noarchive">'
 development:
-  mode: unreleased
+  mode: release
 news:
   cran_dates: false
 home:
   sidebar: false
-  title: "SFN-Auto · Spatial–functional neighborhoods"
+  title: "sfnreg · Spatial–functional neighborhoods"
   description: "Choose how to compare curves using prediction errors within spatial training blocks."
 navbar:
   structure:
     left: [start, decisions, checks, reference, news, cite]
-    right: []
+    right: [repo]
   components:
+    repo:
+      text: GitHub
+      href: https://github.com/byuzbasi/sfnreg
     start:
       text: Get started
       href: articles/getting-started.html
@@ -41,7 +43,7 @@ reference:
     desc: "Start with sfn_fit(). Use sfn_select() to read saved training scores."
     contents:
       - sfn_fit
-      - gewr-package
+      - sfnreg-package
   - title: Curves and locations
     contents:
       - prepare_curves

@@ -33,6 +33,6 @@
 ^CODE_OF_CONDUCT[.]md$
 ^vignettes$
 ^README[.]Rmd$
-^PRIVATE[.]txt$
+^COPYING$
 
 ^\.github$

@@ -50,6 +50,6 @@ package versions with the analysis. Prepared objects contain session-local
 pointers. Keep fitted objects private because they include training data.
 
 ```r
-packageVersion("gewr")
-citation("gewr")
+packageVersion("sfnreg")
+citation("sfnreg")
 ```

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 302" width="1140" height="302" role="img" aria-labelledby="title desc">
+ <title id="title">sfnreg · Spatial–functional neighborhoods</title>
+ <desc id="desc">Two schematic curves peak at different times. A spatial network highlights a prediction target and nearby sites.</desc>
+ <defs>
+  <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.25" fill="#c0dfd7" opacity=".21"/></pattern>
+  <radialGradient id="halo"><stop stop-color="#5fe3c2" stop-opacity=".35"/><stop offset="1" stop-color="#5fe3c2" stop-opacity="0"/></radialGradient>
+  <path id="wave" d="M0 0C58 0 60-76 107-76S170-6 205-7C254-8 249-150 311-150S371-7 436-7H491"/>
+ </defs>
+ <rect width="1140" height="302" rx="16" fill="#102f3f"/>
+ <rect x="8" y="8" width="1124" height="286" fill="url(#dots)"/>
+ <g font-family="Helvetica,Arial,sans-serif" fill="#f4f5e7" font-weight="bold">
+ <text x="48" y="53" font-size="25" letter-spacing="2">01   CURVE TIMING</text>
+ <text x="725" y="53" font-size="25" letter-spacing="2">02   SPATIAL SUPPORT</text>
+ </g>
+ <g fill="none" stroke="#a9d9d0" stroke-width="1.5" opacity=".55">
+ <path d="M50 251H621M672 32V270M361 91V250M436 91V250" stroke-dasharray="5 7"/>
+ <path d="M361 73H436m-67-6-8 6 8 6m59-12 8 6-8 6" stroke="#fff"/>
+ </g>
+ <g stroke-width="6" fill="none" stroke-linecap="round">
+ <use href="#wave" x="50" y="241" stroke="#ffb671"/>
+ <use href="#wave" x="125" y="241" stroke="#65dfc4"/>
+ </g>
+ <circle cx="361" cy="91" r="7.5" fill="#ffb671"/><circle cx="436" cy="91" r="7.5" fill="#65dfc4"/>
+ <ellipse fill="url(#halo)" cx="911" cy="173" rx="180" ry="116"/>
+ <g fill="none" stroke="#518e97" stroke-width="1.8">
+ <path d="M730 206 795 111 889 90 989 110 1079 90 1057 202 1007 254 854 251 762 262Z M795 111 833 176 730 206 854 251 833 176 889 90M1079 90 986 186 1007 254M989 110 1057 202 986 186 989 110"/>
+ <path d="M911 174 833 176M911 174 854 251M911 174 889 90M911 174 989 110M911 174 986 186M911 174 1007 254" stroke="#65dfc4" stroke-width="3"/>
+ <circle cx="911" cy="174" r="60" stroke-dasharray="5 7" stroke="#ddffe7" opacity=".65"/>
+ </g>
+ <g fill="#87aeae"><circle cx="730" cy="206" r="6"/><circle cx="795" cy="111" r="6"/><circle cx="1079" cy="90" r="6"/><circle cx="1057" cy="202" r="6"/><circle cx="762" cy="262" r="6"/></g>
+ <g fill="#65dfc4"><circle cx="833" cy="176" r="10"/><circle cx="889" cy="90" r="8"/><circle cx="989" cy="110" r="8"/><circle cx="986" cy="186" r="10"/><circle cx="1007" cy="254" r="6"/><circle cx="854" cy="251" r="8"/></g>
+ <circle cx="911" cy="174" r="15" stroke="#102f3f" stroke-width="4" fill="#ffb671"/>
+</svg>

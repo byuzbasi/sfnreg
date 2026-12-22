@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "Please cite the gewr package when using SFN-Auto or its fixed alternatives."
+message: "Please cite the sfnreg package when using SFN-Auto or its fixed alternatives."
 type: software
-title: "gewr: Spatial-Functional Neighborhoods for Local Regression"
+title: "sfnreg: Spatial-Functional Neighborhoods for Local Regression"
 version: 0.2.0
 license: GPL-3.0-only
 authors:
@@ -9,4 +9,5 @@ authors:
     given-names: Bahadır
   - family-names: Yüzbaşı
     given-names: Zühal Küçükarslan
-repository-code: "https://github.com/byuzbasi/gewr"
+repository-code: "https://github.com/byuzbasi/sfnreg"
+url: "https://byuzbasi.github.io/sfnreg/"

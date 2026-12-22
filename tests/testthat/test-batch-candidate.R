@@ -1,6 +1,6 @@
 # Exactly four deterministic fixtures: 8 legacy +8 cached local solves.
 testthat::test_that("installed candidate is generic and preserves small WLS solutions", {
-  ns<-asNamespace("gewr");getf<-function(n)get(n,ns)
+  ns<-asNamespace("sfnreg");getf<-function(n)get(n,ns)
   create<-getf(".batch_cache_create");prepare<-getf(".batch_cache_prepare")
   predict<-getf(".batch_cache_predict");info<-getf("gewr_batch_info_cpp")
   before<-test_rng_snapshot();rows<-list();probes<-list();legacy_solves<-cached_solves<-0L

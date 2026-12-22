@@ -1,5 +1,7 @@
-Package: gewr
+Package: sfnreg
 Type: Package
+URL: https://byuzbasi.github.io/sfnreg/, https://github.com/byuzbasi/sfnreg
+BugReports: https://github.com/byuzbasi/sfnreg/issues
 Title: Spatial-Functional Neighborhoods for Local Regression
 Version: 0.2.0
 Authors@R: c(
@@ -7,10 +9,12 @@ Authors@R: c(
            email = "b.yzb@hotmail.com"),
     person("Zühal Küçükarslan", "Yüzbaşı", role = "aut"))
 Description: Fit local regressions using geography and time-indexed curves.
-    SFN-Auto selects direct curve distance or aligned amplitude distance by
+    The automatic rule selects direct curve distance or aligned amplitude distance by
     prediction error on spatial blocks within the training data. Both fixed
     representations are also available. Computations reuse cached matrix
-    factorizations across responses on the same design.
+    factorizations across responses on the same design. Elastic curve
+    comparisons use the square-root slope representation of Srivastava
+    et al. (2011) <doi:10.48550/arXiv.1103.3817>.
 License: GPL-3
 Encoding: UTF-8
 Depends: R (>= 4.3.0)

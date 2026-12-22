@@ -34,7 +34,7 @@ kilometres. Each training observation contributes equally to the pooled
 mean squared prediction error.
 
 ```r
-library(gewr)
+library(sfnreg)
 D <- list(geo = km, l2 = curve_distance, elastic = amplitude_distance)
 fit <- sfn_fit(y, X, distances = D, method = "auto",
                train = train, targets = targets, folds = folds,

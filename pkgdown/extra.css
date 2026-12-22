@@ -14,7 +14,7 @@ h2{font-size:clamp(1.45rem,2.6vw,1.95rem);margin-top:2.3rem}
 .template-home .page-header{margin-bottom:1rem}
 .template-home h1{font-size:clamp(2.4rem,5vw,4rem)}
 .template-home h1::after{content:"Spatial–functional neighborhoods";display:block;margin-top:.6rem;font-size:clamp(1.04rem,2.3vw,1.4rem);color:var(--teal);letter-spacing:-.015em;font-weight:520}
-.template-home img.logo{display:none}
+.template-home h1 img,.template-home img.logo{display:none}
 .template-home img[src*="sfn-banner"]{width:100%;height:auto;margin:.3rem 0 1.2rem}
 main p{max-width:78ch}
 .template-home p:has(>strong:first-child){font-size:1.14rem}

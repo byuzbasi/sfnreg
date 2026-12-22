@@ -1,6 +1,6 @@
 # Run from the project root; sourceable by all command-line entry points.
 if (!file.exists("DESCRIPTION") || !dir.exists("R")) {
-  stop("Run from the GEWR project root.")
+  stop("Run from the sfnreg repository root.")
 }
 .libPaths(c(normalizePath(".library", mustWork = FALSE), .libPaths()))
 dir.create(".cache/rcpp", recursive = TRUE, showWarnings = FALSE)
@@ -17,7 +17,7 @@ tryCatch(Rcpp::sourceCpp("src/gewr_core.cpp", cacheDir = ".cache/rcpp", rebuild 
                 showOutput = FALSE, verbose = FALSE), finally = unlink(compiler_lock, recursive = TRUE))
 for (path in sort(list.files("R", pattern = "[.]R$", full.names = TRUE))) {
   # sourceCpp has already bound these functions to its own compiled library.
-  # Package .Call wrappers instead belong to the registered installed gewr DLL.
+  # Package .Call wrappers instead belong to the registered installed sfnreg DLL.
   if (basename(path) == "RcppExports.R") next
   sys.source(path, envir = .GlobalEnv)
 }

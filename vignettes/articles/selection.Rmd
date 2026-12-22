@@ -14,7 +14,7 @@ Each row represents a geographic bandwidth (`hg`), a curve bandwidth
 ### Timing can shift
 
 ```r
-library(gewr)
+library(sfnreg)
 direct <- data.frame(
   hg = c(20, 20), he = c(1, Inf),
   MSE = c(0.6, 0.9),

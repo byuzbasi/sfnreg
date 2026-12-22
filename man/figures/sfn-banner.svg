@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 302" width="1140" height="302" role="img" aria-labelledby="title desc">
- <title id="title">Spatial–functional neighborhoods</title>
+ <title id="title">sfnreg · Spatial–functional neighborhoods</title>
  <desc id="desc">Two schematic curves peak at different times. A spatial network highlights a prediction target and nearby sites.</desc>
  <defs>
   <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.25" fill="#c0dfd7" opacity=".21"/></pattern>
@@ -9,8 +9,8 @@
  <rect width="1140" height="302" rx="16" fill="#102f3f"/>
  <rect x="8" y="8" width="1124" height="286" fill="url(#dots)"/>
  <g font-family="Helvetica,Arial,sans-serif" fill="#f4f5e7" font-weight="bold">
- <text x="48" y="53" font-size="25" letter-spacing="2">CURVE TIMING</text>
- <text x="725" y="53" font-size="25" letter-spacing="2">SPATIAL SUPPORT</text>
+ <text x="48" y="53" font-size="25" letter-spacing="2">01   CURVE TIMING</text>
+ <text x="725" y="53" font-size="25" letter-spacing="2">02   SPATIAL SUPPORT</text>
  </g>
  <g fill="none" stroke="#a9d9d0" stroke-width="1.5" opacity=".55">
  <path d="M50 251H621M672 32V270M361 91V250M436 91V250" stroke-dasharray="5 7"/>

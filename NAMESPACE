@@ -1,4 +1,4 @@
-useDynLib(gewr, .registration = TRUE)
+useDynLib(sfnreg, .registration = TRUE)
 importFrom(Rcpp, evalCpp)
 importFrom(stats, ave, sd, setNames)
 importFrom(utils, capture.output, head, read.csv, sessionInfo, tail)

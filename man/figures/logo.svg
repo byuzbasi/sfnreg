@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="SFN">
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="sfnreg">
  <path d="M120 4 222 62V178L120 236 18 178V62Z" fill="#102F3F"/>
  <path d="M120 14 213 67V173L120 226 27 173V67Z" stroke="#378E8A" fill="none" stroke-width="2"/>
  <g fill="none" stroke-width="7" stroke-linecap="round">
  <path d="M46 121C74 120 70 54 95 54S114 121 151 121H190" stroke="#ffb671"/>
  <path d="M46 108H87C120 108 119 42 145 42S169 105 193 106" stroke="#65dfc4"/>
  </g>
- <text x="121" y="180" fill="#fff" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="52" text-anchor="middle" letter-spacing="3">SFN</text>
+ <text x="121" y="172" fill="#fff" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="45" text-anchor="middle" letter-spacing="-1">sfnreg</text>
 </svg>

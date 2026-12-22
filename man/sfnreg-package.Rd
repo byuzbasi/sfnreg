@@ -1,6 +1,6 @@
-\name{gewr-package}
-\alias{gewr-package}
-\alias{gewr}
+\name{sfnreg-package}
+\alias{sfnreg-package}
+\alias{sfnreg}
 \docType{package}
 \title{Spatial-Functional Neighborhoods for Local Regression}
 \description{
@@ -29,7 +29,7 @@ numerical approximations, and local coefficients are descriptive rather than
 causal effects or automatically significant estimates.
 }
 \examples{
-library(gewr)
+library(sfnreg)
 t <- seq(0, 1, length.out = 24)
 curves <- prepare_curves(cbind(5 + sin(2*pi*t), 6 + sin(2*pi*t)),
                          grid_size = 51)

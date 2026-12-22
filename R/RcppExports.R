@@ -2,58 +2,58 @@
 # Generator token: 10BE3573-1514-4C36-9D1C-5A225CD40393
 
 gewr_batch_create_cpp <- function(X, dg, de, slots, cap) {
-    .Call(`_gewr_gewr_batch_create_cpp`, X, dg, de, slots, cap)
+    .Call(`_sfnreg_gewr_batch_create_cpp`, X, dg, de, slots, cap)
 }
 
 gewr_batch_prepare_cpp <- function(pointer, slot, train, test, hg, he, min_ess, tolerance) {
-    invisible(.Call(`_gewr_gewr_batch_prepare_cpp`, pointer, slot, train, test, hg, he, min_ess, tolerance))
+    invisible(.Call(`_sfnreg_gewr_batch_prepare_cpp`, pointer, slot, train, test, hg, he, min_ess, tolerance))
 }
 
 gewr_batch_predict_cpp <- function(pointer, slot, y) {
-    .Call(`_gewr_gewr_batch_predict_cpp`, pointer, slot, y)
+    .Call(`_sfnreg_gewr_batch_predict_cpp`, pointer, slot, y)
 }
 
 gewr_batch_cv_cpp <- function(pointer, slots, targets, y) {
-    .Call(`_gewr_gewr_batch_cv_cpp`, pointer, slots, targets, y)
+    .Call(`_sfnreg_gewr_batch_cv_cpp`, pointer, slots, targets, y)
 }
 
 gewr_batch_info_cpp <- function(pointer) {
-    .Call(`_gewr_gewr_batch_info_cpp`, pointer)
+    .Call(`_sfnreg_gewr_batch_info_cpp`, pointer)
 }
 
 gewr_trapz_cpp <- function(t, y) {
-    .Call(`_gewr_gewr_trapz_cpp`, t, y)
+    .Call(`_sfnreg_gewr_trapz_cpp`, t, y)
 }
 
 gewr_srsf_cpp <- function(derivative) {
-    .Call(`_gewr_gewr_srsf_cpp`, derivative)
+    .Call(`_sfnreg_gewr_srsf_cpp`, derivative)
 }
 
 gewr_geographic_cpp <- function(lonlat) {
-    .Call(`_gewr_gewr_geographic_cpp`, lonlat)
+    .Call(`_sfnreg_gewr_geographic_cpp`, lonlat)
 }
 
 gewr_warp_cpp <- function(q, t, gamma) {
-    .Call(`_gewr_gewr_warp_cpp`, q, t, gamma)
+    .Call(`_sfnreg_gewr_warp_cpp`, q, t, gamma)
 }
 
 gewr_elastic_score_cpp <- function(q1, q2, t, gamma) {
-    .Call(`_gewr_gewr_elastic_score_cpp`, q1, q2, t, gamma)
+    .Call(`_sfnreg_gewr_elastic_score_cpp`, q1, q2, t, gamma)
 }
 
 gewr_weights_cpp <- function(dg, de, hg, he) {
-    .Call(`_gewr_gewr_weights_cpp`, dg, de, hg, he)
+    .Call(`_sfnreg_gewr_weights_cpp`, dg, de, hg, he)
 }
 
 gewr_fit_cpp <- function(X, y, w, x0, min_ess = 0, tolerance = 1e-10) {
-    .Call(`_gewr_gewr_fit_cpp`, X, y, w, x0, min_ess, tolerance)
+    .Call(`_sfnreg_gewr_fit_cpp`, X, y, w, x0, min_ess, tolerance)
 }
 
 gewr_predict_cpp <- function(X, y, dg, de, train, test, hg, he, min_ess, tolerance) {
-    .Call(`_gewr_gewr_predict_cpp`, X, y, dg, de, train, test, hg, he, min_ess, tolerance)
+    .Call(`_sfnreg_gewr_predict_cpp`, X, y, dg, de, train, test, hg, he, min_ess, tolerance)
 }
 
 gewr_smoother_cpp <- function(X, y, dg, de, hg, he, min_ess, tolerance) {
-    .Call(`_gewr_gewr_smoother_cpp`, X, y, dg, de, hg, he, min_ess, tolerance)
+    .Call(`_sfnreg_gewr_smoother_cpp`, X, y, dg, de, hg, he, min_ess, tolerance)
 }
 

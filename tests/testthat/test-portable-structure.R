@@ -1,11 +1,11 @@
 # These tests inspect interfaces/resources/state only. They never call a model.
 testthat::test_that("portable installed DLL and public interfaces are available", {
-  ns<-asNamespace("gewr");dll<-getLoadedDLLs()[["gewr"]]
+  ns<-asNamespace("sfnreg");dll<-getLoadedDLLs()[["sfnreg"]]
   testthat::expect_false(dll[["dynamicLookup"]])
   native<-names(getDLLRegisteredRoutines(dll)$.Call)
-  testthat::expect_true(all(paste0("_gewr_gewr_batch_",c("create","prepare","predict","cv","info"),"_cpp")%in%native))
+  testthat::expect_true(all(paste0("_sfnreg_gewr_batch_",c("create","prepare","predict","cv","info"),"_cpp")%in%native))
   for(n in c("local_fit","predict_local","tune_bandwidth","nested_cv","anova_diagnostics"))
-    testthat::expect_true(is.function(getExportedValue("gewr",n)))
+    testthat::expect_true(is.function(getExportedValue("sfnreg",n)))
   testthat::expect_true(is.function(get(".batch_cv_surface",ns)))
 })
 testthat::test_that("portable test resources authenticate all frozen configurations", {
@@ -14,12 +14,12 @@ testthat::test_that("portable test resources authenticate all frozen configurati
   for(name in m$file) {
     p<-test_config_path(name)
     testthat::expect_true(file.exists(p))
-    testthat::expect_true(startsWith(normalizePath(p),normalizePath(system.file(package="gewr"))))
+    testthat::expect_true(startsWith(normalizePath(p),normalizePath(system.file(package="sfnreg"))))
     testthat::expect_type(yaml::read_yaml(p),"list")
   }
 })
 testthat::test_that("portable fixtures retain the canonical study and null settings", {
-  actual<-yaml::read_yaml(system.file("config","study.yml",package="gewr",mustWork=TRUE))
+  actual<-yaml::read_yaml(system.file("config","study.yml",package="sfnreg",mustWork=TRUE))
   testthat::expect_identical(test_config,actual)
   for(mode in c("smoke","pilot")) {
     cfg<-yaml::read_yaml(test_config_path(paste0("anova-null-calibration-",mode,"-v2.yml")))

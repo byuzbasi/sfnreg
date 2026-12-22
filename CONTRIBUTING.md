@@ -1,6 +1,6 @@
 # Contributing
 
-This is a private development copy. Share issues directly with the maintainers.
+Report software issues at https://github.com/byuzbasi/sfnreg/issues.
 Include the package version, a minimal reproducible example, input dimensions,
 validation settings and the complete error message. Never include credentials.
 Changes to numerical definitions require a separate scientific review.

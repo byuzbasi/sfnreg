@@ -13,7 +13,7 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 
 // gewr_batch_create_cpp
 SEXP gewr_batch_create_cpp(const arma::mat& X, const arma::mat& dg, const arma::mat& de, int slots, double cap);
-RcppExport SEXP _gewr_gewr_batch_create_cpp(SEXP XSEXP, SEXP dgSEXP, SEXP deSEXP, SEXP slotsSEXP, SEXP capSEXP) {
+RcppExport SEXP _sfnreg_gewr_batch_create_cpp(SEXP XSEXP, SEXP dgSEXP, SEXP deSEXP, SEXP slotsSEXP, SEXP capSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< const arma::mat& >::type X(XSEXP);
@@ -27,7 +27,7 @@ END_RCPP
 }
 // gewr_batch_prepare_cpp
 void gewr_batch_prepare_cpp(SEXP pointer, unsigned int slot, const arma::uvec& train, const arma::uvec& test, double hg, double he, double min_ess, double tolerance);
-RcppExport SEXP _gewr_gewr_batch_prepare_cpp(SEXP pointerSEXP, SEXP slotSEXP, SEXP trainSEXP, SEXP testSEXP, SEXP hgSEXP, SEXP heSEXP, SEXP min_essSEXP, SEXP toleranceSEXP) {
+RcppExport SEXP _sfnreg_gewr_batch_prepare_cpp(SEXP pointerSEXP, SEXP slotSEXP, SEXP trainSEXP, SEXP testSEXP, SEXP hgSEXP, SEXP heSEXP, SEXP min_essSEXP, SEXP toleranceSEXP) {
 BEGIN_RCPP
     Rcpp::traits::input_parameter< SEXP >::type pointer(pointerSEXP);
     Rcpp::traits::input_parameter< unsigned int >::type slot(slotSEXP);
@@ -43,7 +43,7 @@ END_RCPP
 }
 // gewr_batch_predict_cpp
 Rcpp::List gewr_batch_predict_cpp(SEXP pointer, unsigned int slot, const arma::vec& y);
-RcppExport SEXP _gewr_gewr_batch_predict_cpp(SEXP pointerSEXP, SEXP slotSEXP, SEXP ySEXP) {
+RcppExport SEXP _sfnreg_gewr_batch_predict_cpp(SEXP pointerSEXP, SEXP slotSEXP, SEXP ySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< SEXP >::type pointer(pointerSEXP);
@@ -55,7 +55,7 @@ END_RCPP
 }
 // gewr_batch_cv_cpp
 Rcpp::List gewr_batch_cv_cpp(SEXP pointer, const Rcpp::IntegerMatrix& slots, const Rcpp::List& targets, const arma::vec& y);
-RcppExport SEXP _gewr_gewr_batch_cv_cpp(SEXP pointerSEXP, SEXP slotsSEXP, SEXP targetsSEXP, SEXP ySEXP) {
+RcppExport SEXP _sfnreg_gewr_batch_cv_cpp(SEXP pointerSEXP, SEXP slotsSEXP, SEXP targetsSEXP, SEXP ySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< SEXP >::type pointer(pointerSEXP);
@@ -68,7 +68,7 @@ END_RCPP
 }
 // gewr_batch_info_cpp
 Rcpp::List gewr_batch_info_cpp(SEXP pointer);
-RcppExport SEXP _gewr_gewr_batch_info_cpp(SEXP pointerSEXP) {
+RcppExport SEXP _sfnreg_gewr_batch_info_cpp(SEXP pointerSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< SEXP >::type pointer(pointerSEXP);
@@ -78,7 +78,7 @@ END_RCPP
 }
 // gewr_trapz_cpp
 double gewr_trapz_cpp(const arma::vec& t, const arma::vec& y);
-RcppExport SEXP _gewr_gewr_trapz_cpp(SEXP tSEXP, SEXP ySEXP) {
+RcppExport SEXP _sfnreg_gewr_trapz_cpp(SEXP tSEXP, SEXP ySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -90,7 +90,7 @@ END_RCPP
 }
 // gewr_srsf_cpp
 arma::vec gewr_srsf_cpp(const arma::vec& derivative);
-RcppExport SEXP _gewr_gewr_srsf_cpp(SEXP derivativeSEXP) {
+RcppExport SEXP _sfnreg_gewr_srsf_cpp(SEXP derivativeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -101,7 +101,7 @@ END_RCPP
 }
 // gewr_geographic_cpp
 arma::mat gewr_geographic_cpp(const arma::mat& lonlat);
-RcppExport SEXP _gewr_gewr_geographic_cpp(SEXP lonlatSEXP) {
+RcppExport SEXP _sfnreg_gewr_geographic_cpp(SEXP lonlatSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -112,7 +112,7 @@ END_RCPP
 }
 // gewr_warp_cpp
 arma::vec gewr_warp_cpp(const arma::vec& q, const arma::vec& t, const arma::vec& gamma);
-RcppExport SEXP _gewr_gewr_warp_cpp(SEXP qSEXP, SEXP tSEXP, SEXP gammaSEXP) {
+RcppExport SEXP _sfnreg_gewr_warp_cpp(SEXP qSEXP, SEXP tSEXP, SEXP gammaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -125,7 +125,7 @@ END_RCPP
 }
 // gewr_elastic_score_cpp
 double gewr_elastic_score_cpp(const arma::vec& q1, const arma::vec& q2, const arma::vec& t, const arma::vec& gamma);
-RcppExport SEXP _gewr_gewr_elastic_score_cpp(SEXP q1SEXP, SEXP q2SEXP, SEXP tSEXP, SEXP gammaSEXP) {
+RcppExport SEXP _sfnreg_gewr_elastic_score_cpp(SEXP q1SEXP, SEXP q2SEXP, SEXP tSEXP, SEXP gammaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -139,7 +139,7 @@ END_RCPP
 }
 // gewr_weights_cpp
 arma::vec gewr_weights_cpp(const arma::vec& dg, const arma::vec& de, double hg, double he);
-RcppExport SEXP _gewr_gewr_weights_cpp(SEXP dgSEXP, SEXP deSEXP, SEXP hgSEXP, SEXP heSEXP) {
+RcppExport SEXP _sfnreg_gewr_weights_cpp(SEXP dgSEXP, SEXP deSEXP, SEXP hgSEXP, SEXP heSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -153,7 +153,7 @@ END_RCPP
 }
 // gewr_fit_cpp
 Rcpp::List gewr_fit_cpp(const arma::mat& X, const arma::vec& y, const arma::vec& w, const arma::rowvec& x0, double min_ess, double tolerance);
-RcppExport SEXP _gewr_gewr_fit_cpp(SEXP XSEXP, SEXP ySEXP, SEXP wSEXP, SEXP x0SEXP, SEXP min_essSEXP, SEXP toleranceSEXP) {
+RcppExport SEXP _sfnreg_gewr_fit_cpp(SEXP XSEXP, SEXP ySEXP, SEXP wSEXP, SEXP x0SEXP, SEXP min_essSEXP, SEXP toleranceSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -169,7 +169,7 @@ END_RCPP
 }
 // gewr_predict_cpp
 Rcpp::List gewr_predict_cpp(const arma::mat& X, const arma::vec& y, const arma::mat& dg, const arma::mat& de, const arma::uvec& train, const arma::uvec& test, double hg, double he, double min_ess, double tolerance);
-RcppExport SEXP _gewr_gewr_predict_cpp(SEXP XSEXP, SEXP ySEXP, SEXP dgSEXP, SEXP deSEXP, SEXP trainSEXP, SEXP testSEXP, SEXP hgSEXP, SEXP heSEXP, SEXP min_essSEXP, SEXP toleranceSEXP) {
+RcppExport SEXP _sfnreg_gewr_predict_cpp(SEXP XSEXP, SEXP ySEXP, SEXP dgSEXP, SEXP deSEXP, SEXP trainSEXP, SEXP testSEXP, SEXP hgSEXP, SEXP heSEXP, SEXP min_essSEXP, SEXP toleranceSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -189,7 +189,7 @@ END_RCPP
 }
 // gewr_smoother_cpp
 Rcpp::List gewr_smoother_cpp(const arma::mat& X, const arma::vec& y, const arma::mat& dg, const arma::mat& de, double hg, double he, double min_ess, double tolerance);
-RcppExport SEXP _gewr_gewr_smoother_cpp(SEXP XSEXP, SEXP ySEXP, SEXP dgSEXP, SEXP deSEXP, SEXP hgSEXP, SEXP heSEXP, SEXP min_essSEXP, SEXP toleranceSEXP) {
+RcppExport SEXP _sfnreg_gewr_smoother_cpp(SEXP XSEXP, SEXP ySEXP, SEXP dgSEXP, SEXP deSEXP, SEXP hgSEXP, SEXP heSEXP, SEXP min_essSEXP, SEXP toleranceSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -207,24 +207,24 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_gewr_gewr_batch_create_cpp", (DL_FUNC) &_gewr_gewr_batch_create_cpp, 5},
-    {"_gewr_gewr_batch_prepare_cpp", (DL_FUNC) &_gewr_gewr_batch_prepare_cpp, 8},
-    {"_gewr_gewr_batch_predict_cpp", (DL_FUNC) &_gewr_gewr_batch_predict_cpp, 3},
-    {"_gewr_gewr_batch_cv_cpp", (DL_FUNC) &_gewr_gewr_batch_cv_cpp, 4},
-    {"_gewr_gewr_batch_info_cpp", (DL_FUNC) &_gewr_gewr_batch_info_cpp, 1},
-    {"_gewr_gewr_trapz_cpp", (DL_FUNC) &_gewr_gewr_trapz_cpp, 2},
-    {"_gewr_gewr_srsf_cpp", (DL_FUNC) &_gewr_gewr_srsf_cpp, 1},
-    {"_gewr_gewr_geographic_cpp", (DL_FUNC) &_gewr_gewr_geographic_cpp, 1},
-    {"_gewr_gewr_warp_cpp", (DL_FUNC) &_gewr_gewr_warp_cpp, 3},
-    {"_gewr_gewr_elastic_score_cpp", (DL_FUNC) &_gewr_gewr_elastic_score_cpp, 4},
-    {"_gewr_gewr_weights_cpp", (DL_FUNC) &_gewr_gewr_weights_cpp, 4},
-    {"_gewr_gewr_fit_cpp", (DL_FUNC) &_gewr_gewr_fit_cpp, 6},
-    {"_gewr_gewr_predict_cpp", (DL_FUNC) &_gewr_gewr_predict_cpp, 10},
-    {"_gewr_gewr_smoother_cpp", (DL_FUNC) &_gewr_gewr_smoother_cpp, 8},
+    {"_sfnreg_gewr_batch_create_cpp", (DL_FUNC) &_sfnreg_gewr_batch_create_cpp, 5},
+    {"_sfnreg_gewr_batch_prepare_cpp", (DL_FUNC) &_sfnreg_gewr_batch_prepare_cpp, 8},
+    {"_sfnreg_gewr_batch_predict_cpp", (DL_FUNC) &_sfnreg_gewr_batch_predict_cpp, 3},
+    {"_sfnreg_gewr_batch_cv_cpp", (DL_FUNC) &_sfnreg_gewr_batch_cv_cpp, 4},
+    {"_sfnreg_gewr_batch_info_cpp", (DL_FUNC) &_sfnreg_gewr_batch_info_cpp, 1},
+    {"_sfnreg_gewr_trapz_cpp", (DL_FUNC) &_sfnreg_gewr_trapz_cpp, 2},
+    {"_sfnreg_gewr_srsf_cpp", (DL_FUNC) &_sfnreg_gewr_srsf_cpp, 1},
+    {"_sfnreg_gewr_geographic_cpp", (DL_FUNC) &_sfnreg_gewr_geographic_cpp, 1},
+    {"_sfnreg_gewr_warp_cpp", (DL_FUNC) &_sfnreg_gewr_warp_cpp, 3},
+    {"_sfnreg_gewr_elastic_score_cpp", (DL_FUNC) &_sfnreg_gewr_elastic_score_cpp, 4},
+    {"_sfnreg_gewr_weights_cpp", (DL_FUNC) &_sfnreg_gewr_weights_cpp, 4},
+    {"_sfnreg_gewr_fit_cpp", (DL_FUNC) &_sfnreg_gewr_fit_cpp, 6},
+    {"_sfnreg_gewr_predict_cpp", (DL_FUNC) &_sfnreg_gewr_predict_cpp, 10},
+    {"_sfnreg_gewr_smoother_cpp", (DL_FUNC) &_sfnreg_gewr_smoother_cpp, 8},
     {NULL, NULL, 0}
 };
 
-RcppExport void R_init_gewr(DllInfo *dll) {
+RcppExport void R_init_sfnreg(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
 }
